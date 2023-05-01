@@ -4,24 +4,65 @@
 
 :root {
   --foreground-rgb: 0, 0, 0;
-  --background-start-rgb: 214, 219, 220;
-  --background-end-rgb: 255, 255, 255;
+  --color-background: #fcfcfc;
+  --size-contentfont: 1.125rem;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
     --foreground-rgb: 255, 255, 255;
-    --background-start-rgb: 0, 0, 0;
-    --background-end-rgb: 0, 0, 0;
+    --color-background: #222;
   }
 }
 
 body {
+  background: var(--color-background);
   color: rgb(var(--foreground-rgb));
-  background: linear-gradient(
-      to bottom,
-      transparent,
-      rgb(var(--background-end-rgb))
-    )
-    rgb(var(--background-start-rgb));
+}
+
+main {
+  line-height: 1.7;
+  font-size: var(--size-contentfont);
+}
+
+.em-layout-header {
+  position: sticky;
+  top: 0;
+  background: var(--color-background);
+}
+
+.em-layout-sitename {
+  display: block;
+  margin: auto;
+  padding: 0.5em 0;
+  width: 3em;
+  letter-spacing: 0.1em;
+  line-height: 1.1;
+  font-size: 1.5rem;
+  text-align: center;
+  word-break: break-all;
+}
+
+main > :not(img) {
+  margin-right: auto;
+  margin-left: auto;
+  max-width: calc(100vw - 40px)
+}
+
+main iframe {
+  width: 100%;
+}
+
+.em-layout-post-body img,
+.em-layout-post-body iframe {
+  margin: 3rem 0;
+  max-width: 100%;
+}
+
+.em-layout-post-body h2 {
+  @apply mt-[3em] mb-[1em] text-xl font-bold;
+}
+
+.em-layout-post-body ul {
+  @apply my-[1em] list-disc list-inside;
 }
