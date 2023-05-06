@@ -2,7 +2,7 @@ import './globals.css'
 import { Maven_Pro } from 'next/font/google'
 import Link from "next/link";
 
-const maven = Maven_Pro({ weight: '900', subsets: ['latin'] })
+const maven = Maven_Pro({ weight: '900', subsets: ['latin'], display: 'swap' })
 
 export const metadata = {
   title: 'days of eedamame',
