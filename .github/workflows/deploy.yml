@@ -1,6 +1,9 @@
 # /.github/workflows/deploy.yml
 name: Deploy
 on:
+  push:
+    branches:
+      -main
   repository_dispatch:
     types: [update_post]
 jobs:
