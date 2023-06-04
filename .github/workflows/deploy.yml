@@ -22,7 +22,7 @@ jobs:
           node-version: 18.x
 
       - name: Set up SSH
-        uses: webfactory/ssh-agent@v0.5.x
+        uses: webfactory/ssh-agent@v0.8.x
         with:
           ssh-private-key: ${{ secrets.SSH_PRIVATE_KEY }}
 
@@ -34,7 +34,7 @@ jobs:
           npm run build
 
       - name: Deploy via SCP
-        uses: appleboy/scp-action@v2.x
+        uses: appleboy/scp-action@v0.1.x
         with:
           host: ${{ secrets.SSH_HOST }}
           username: ${{ secrets.SSH_USERNAME }}
