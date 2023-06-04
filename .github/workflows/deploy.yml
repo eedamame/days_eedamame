@@ -3,7 +3,7 @@ name: Deploy
 on:
   push:
     branches:
-      -main
+      - main
   repository_dispatch:
     types: [update_post]
 jobs:
