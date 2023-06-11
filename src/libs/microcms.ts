@@ -13,6 +13,9 @@ export type Blog = {
  eyecatch?: MicroCMSImage;
 } & MicroCMSDate;
 
+console.log('process.env.MICROCMS_SERVICE_DOMAIN', process.env.MICROCMS_SERVICE_DOMAIN)
+console.log('process.env.MICROCMS_API_KEY', process.env.MICROCMS_API_KEY)
+
 if (!process.env.MICROCMS_SERVICE_DOMAIN) {
  throw new Error("MICROCMS_SERVICE_DOMAIN is required");
 }
