@@ -23,7 +23,7 @@ jobs:
 
       - name: Install dependencies and build
         env:
-          MICROCMS_SERVICE_DOMAIN: secrets.MICROCMS_SERVICE_DOMAIN
+          MICROCMS_SERVICE_DOMAIN: ${{secrets.MICROCMS_SERVICE_DOMAIN}}
           MICROCMS_API_KEY: secrets.MICROCMS_API_KEY
         run: |
           git switch main
