@@ -3,12 +3,12 @@ name: Deploy
 on:
   repository_dispatch:
     types: [update_post]
-env:
-  MICROCMS_SERVICE_DOMAIN: secrets.MICROCMS_SERVICE_DOMAIN || process.env.MICROCMS_SERVICE_DOMAIN
-  MICROCMS_API_KEY: secrets.MICROCMS_API_KEY || process.env.MICROCMS_API_KEY
 jobs:
   deploy:
     runs-on: ubuntu-latest
+    env:
+      MICROCMS_SERVICE_DOMAIN: secrets.MICROCMS_SERVICE_DOMAIN || process.env.MICROCMS_SERVICE_DOMAIN
+      MICROCMS_API_KEY: secrets.MICROCMS_API_KEY || process.env.MICROCMS_API_KEY
     steps:
       - name: Checkout code
         uses: actions/checkout@v2
