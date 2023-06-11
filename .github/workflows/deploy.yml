@@ -3,6 +3,9 @@ name: Deploy
 on:
   repository_dispatch:
     types: [update_post]
+  push:
+    branches:
+      - main
 jobs:
   deploy:
     runs-on: ubuntu-latest
