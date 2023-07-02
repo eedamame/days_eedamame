@@ -48,7 +48,7 @@ jobs:
         run: ls -la key
 
       - name: ssh
-        run: ssh -p 22 -i key -o UserKnownHostsFile=/dev/null -o StrictHostKeyChecking=no ${{ secrets.SSH_USERNAME }}@${{ secrets.SSH_HOST }}
+        run: ssh -t -p 22 -i key -o UserKnownHostsFile=/dev/null -o StrictHostKeyChecking=no ${{ secrets.SSH_USERNAME }}@${{ secrets.SSH_HOST }}
 
 #      - name: rsync deploy
 #        run:
