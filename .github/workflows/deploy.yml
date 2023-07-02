@@ -36,20 +36,20 @@ jobs:
       #   with:
       #     ssh-private-key: ${{ secrets.SSH_PRIVATE_KEY }}
 
-      - name: ssh key generate
-        run: echo -n "$SSH_PRIVATE_KEY" > key && chmod 600 key
-        env:
-          SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
+      #- name: ssh key generate
+      #  run: echo -n "$SSH_PRIVATE_KEY" > key && chmod 600 key
+      #  env:
+      #    SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
 
-      - name: whoami
-        run: whoami
+      #- name: whoami
+      #  run: whoami
 
-      - name: ls key
-        run: ls -la key
+      #- name: ls key
+      #  run: ls -la key
 
       - name: ssh
-        run: ssh -t -p 22 -i key -o UserKnownHostsFile=/dev/null ${{ secrets.SSH_USERNAME }}@${{ secrets.SSH_HOST }}
-        #run: ssh -t -p 22 -i key -o UserKnownHostsFile=/dev/null -o StrictHostKeyChecking=no ${{ secrets.SSH_USERNAME }}@${{ secrets.SSH_HOST }}
+        run: echo -n "$SSH_PRIVATE_KEY" > key && chmod 600 key
+        run: ssh -t -p 22 -i key -o UserKnownHostsFile=/dev/null -o StrictHostKeyChecking=no ${{ secrets.SSH_USERNAME }}@${{ secrets.SSH_HOST }}
 
 #      - name: rsync deploy
 #        run:
