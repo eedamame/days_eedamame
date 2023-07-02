@@ -42,7 +42,7 @@ jobs:
           SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
 
       - name: chown key
-        run: chown conoha_rsync key
+        run: sudo chown conoha_rsync key
 
       - name: rsync deploy
         run:
