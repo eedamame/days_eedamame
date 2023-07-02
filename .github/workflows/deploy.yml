@@ -49,7 +49,7 @@ jobs:
 
       - name: ssh
         run: |
-          echo -n "${{ secrets.SSH_PRIVATE_KEY }}" | sed 's/"/\\"/g' > key && chmod 600 key
+          echo -n "${{ secrets.SSH_PRIVATE_KEY }}" | sed 's/\\n/\n/g' > key && chmod 600 key
           ssh -t -p 22 -i key -o UserKnownHostsFile=/dev/null -o StrictHostKeyChecking=no ${{ secrets.SSH_USERNAME }}@${{ secrets.SSH_HOST }}
 
 #      - name: rsync deploy
