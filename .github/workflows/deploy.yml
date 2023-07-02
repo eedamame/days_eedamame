@@ -37,7 +37,7 @@ jobs:
       #     ssh-private-key: ${{ secrets.SSH_PRIVATE_KEY }}
 
       - name: ssh key generate
-        run: cp "$SSH_PRIVATE_KEY" key && chmod 600 key
+        run: printf "$SSH_PRIVATE_KEY" > key && chmod 600 key
         env:
           SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
 
