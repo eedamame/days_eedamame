@@ -47,16 +47,19 @@ jobs:
       - name: ls key
         run: ls -la key
 
-      - name: rsync deploy
-        run:
-          rsync -e "ssh -p 22 -i key -o UserKnownHostsFile=/dev/null -o StrictHostKeyChecking=no" -ahv --delete ./out/* ${{ secrets.SSH_USERNAME }}@${{ secrets.SSH_HOST }}:${{ secrets.DEPLOY_PATH }}
-          #sudo rsync -ahv -e "ssh -i key -o UserKnownHostsFile=/dev/null -o StrictHostKeyChecking=no -p 22" --delete ./out/* ${{ secrets.SSH_USERNAME }}@${{ secrets.SSH_HOST }}:${{ secrets.DEPLOY_PATH }}
-        #run: rsync -auzrv --delete ./ $SSH_USER@$SSH_HOST:$DEPLOY_PATH --exclude ".git/" --exclude ".github/"  -e "ssh -i key -o UserKnownHostsFile=/dev/null -o StrictHostKeyChecking=no -p ${SSH_PORT}"
-        env:
-          SSH_USER: ${{ secrets.SSH_USERNAME }}
-          SSH_HOST: ${{ secrets.SSH_HOST }}
-          DEPLOY_PATH: ${{ secrets.DEPLOY_PATH }}
-          SSH_PORT: ${{ secrets.SSH_PORT }}
+      - name: ssh
+        run: ssh -p 22 -i key -o UserKnownHostsFile=/dev/null -o StrictHostKeyChecking=no 
+
+#      - name: rsync deploy
+#        run:
+#          rsync -e "ssh -p 22 -i key -o UserKnownHostsFile=/dev/null -o StrictHostKeyChecking=no" -ahv --delete ./out/* ${{ secrets.SSH_USERNAME }}@${{ secrets.SSH_HOST }}:${{ secrets.DEPLOY_PATH }}
+#          #sudo rsync -ahv -e "ssh -i key -o UserKnownHostsFile=/dev/null -o StrictHostKeyChecking=no -p 22" --delete ./out/* ${{ secrets.SSH_USERNAME }}@${{ secrets.SSH_HOST }}:${{ secrets.DEPLOY_PATH }}
+#        #run: rsync -auzrv --delete ./ $SSH_USER@$SSH_HOST:$DEPLOY_PATH --exclude ".git/" --exclude ".github/"  -e "ssh -i key -o UserKnownHostsFile=/dev/null -o StrictHostKeyChecking=no -p ${SSH_PORT}"
+#        env:
+#          SSH_USER: ${{ secrets.SSH_USERNAME }}
+#          SSH_HOST: ${{ secrets.SSH_HOST }}
+#          DEPLOY_PATH: ${{ secrets.DEPLOY_PATH }}
+#          SSH_PORT: ${{ secrets.SSH_PORT }}
 
       # - name: Deploy via SCP
       #   uses: appleboy/scp-action@v0.1.4
