@@ -44,6 +44,9 @@ jobs:
       - name: whoami
         run: whoami
 
+      - name: ls key
+        run: ls -la key
+
       - name: rsync deploy
         run:
           rsync -ahv -e "ssh -i key -o UserKnownHostsFile=/dev/null -o StrictHostKeyChecking=no -p 22" --delete ./out/* $SSH_USER@$SSH_HOST:${{ secrets.SSH_PATH }} --exclude .htaccess
