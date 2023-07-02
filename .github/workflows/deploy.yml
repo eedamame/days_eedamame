@@ -48,7 +48,7 @@ jobs:
         run: ls -la key
 
       - name: ssh
-        run: ssh -i key $SSH_USER@$SSH_HOST
+        run: ssh -i -t key $SSH_USER@$SSH_HOST
         env:
           SSH_USER: ${{ secrets.SSH_USERNAME }}
           SSH_HOST: ${{ secrets.SSH_HOST }}
