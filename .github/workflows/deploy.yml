@@ -31,12 +31,18 @@ jobs:
 #          npm install
 #          npm run build
 
-      - name: ssh
+      - name: ssh dir
         run: |
           mkdir ~/.ssh
           chmod 700 ~/.ssh
+
+      - name: ssh key
+        run: |
           echo "${{ secrets.SSH_PRIVATE_KEY }}" > ~/.ssh/id_rsa
           chmod 600 ~/.ssh/id_rsa
+
+      - name: ssh action
+        run: |
           ssh -t -p 22 -i ~/.ssh/id_rsa -o UserKnownHostsFile=/dev/null -o StrictHostKeyChecking=no ${{ secrets.SSH_USERNAME }}@${{ secrets.SSH_HOST }}
 
 #      - name: rsync deploy
