@@ -33,7 +33,7 @@ jobs:
 
       - name: ssh dir
         run: |
-          mkdir ~/.ssh
+          mkdir -p ~/.ssh
           chmod 700 ~/.ssh
 
       - name: ssh key
