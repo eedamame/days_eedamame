@@ -31,22 +31,6 @@ jobs:
 #          npm install
 #          npm run build
 
-      # - name: Set up SSH
-      #   uses: webfactory/ssh-agent@v0.8.0
-      #   with:
-      #     ssh-private-key: ${{ secrets.SSH_PRIVATE_KEY }}
-
-      #- name: ssh key generate
-      #  run: echo -n "$SSH_PRIVATE_KEY" > key && chmod 600 key
-      #  env:
-      #    SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
-
-      #- name: whoami
-      #  run: whoami
-
-      #- name: ls key
-      #  run: ls -la key
-
       - name: ssh
         run: |
           echo -n ${{ secrets.SSH_PRIVATE_KEY }}  | tr -d '\r' > key && chmod 600 key
