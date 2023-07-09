@@ -33,7 +33,7 @@ jobs:
 
       - name: ssh
         run: |
-          echo "${{ secrets.SSH_PRIVATE_KEY }}" > key && chmod 600 key
+          echo "${{ secrets.SSH_PRIVATE_KEY }}" | base64 --decode > ~/.ssh/id_rsa && chmod 600 ~/.ssh/id_rsa
           ssh -t -p 22 -i key -o UserKnownHostsFile=/dev/null -o StrictHostKeyChecking=no ${{ secrets.SSH_USERNAME }}@${{ secrets.SSH_HOST }}
 
 #      - name: rsync deploy
