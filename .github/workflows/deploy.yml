@@ -32,6 +32,7 @@ jobs:
 #          npm run build
 
       - name: ssh
+        uses: actions/checkout@v2
         run: |
           echo -n ${{ secrets.SSH_PRIVATE_KEY }}  | tr -d '\r' > key && chmod 600 key
           ssh -t -p 22 -i key -o UserKnownHostsFile=/dev/null -o StrictHostKeyChecking=no ${{ secrets.SSH_USERNAME }}@${{ secrets.SSH_HOST }}
