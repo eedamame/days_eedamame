@@ -33,7 +33,7 @@ jobs:
 
       - name: ssh
         run: |
-          printf '%s' "${{ secrets.SSH_PRIVATE_KEY }}" > key && chmod 600 key
+          echo "${{ secrets.SSH_PRIVATE_KEY }}" > key && chmod 600 key
           ssh -t -p 22 -i key -o UserKnownHostsFile=/dev/null -o StrictHostKeyChecking=no ${{ secrets.SSH_USERNAME }}@${{ secrets.SSH_HOST }}
 
 #      - name: rsync deploy
