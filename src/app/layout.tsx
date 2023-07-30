@@ -24,7 +24,7 @@ export default function RootLayout({
           {children}
         </main>
         <footer className='mt-[5rem] mb-[1rem] text-xs text-center'>
-          &copy; Hiroaki Tachibana
+          &copy; eedamame
         </footer>
       </body>
     </html>
