@@ -3,6 +3,11 @@ import parse from "html-react-parser";
 import { getDetail, getList } from "../../libs/microcms";
 import Link from "next/link";
 import dayjs from "dayjs";
+import { Metadata, ResolvingMetadata } from "next";
+ 
+type Props = {
+  params: { postId: string }
+}
 
 export async function generateStaticParams() {
  const { contents } = await getList();
@@ -14,6 +19,21 @@ export async function generateStaticParams() {
  });
 
  return [...paths];
+}
+ 
+export async function generateMetadata(
+  { params }: Props,
+  parent?: ResolvingMetadata
+): Promise<Metadata> {
+  // read route params
+  const id = params.postId
+ 
+  // fetch data
+  const post = await getDetail(params.postId);
+ 
+  return {
+    title: post.title + " | " + process.env.NEXT_PUBLIC_SITE_TITLE,
+  }
 }
 
 export default async function StaticDetailPage({
