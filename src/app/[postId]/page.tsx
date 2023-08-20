@@ -3,7 +3,7 @@ import parse from "html-react-parser";
 import { getDetail, getList } from "../../libs/microcms";
 import Link from "next/link";
 import dayjs from "dayjs";
-import { Metadata, ResolvingMetadata } from "next";
+import { Metadata } from "next";
  
 type Props = {
   params: { postId: string }
@@ -23,7 +23,6 @@ export async function generateStaticParams() {
  
 export async function generateMetadata(
   { params }: Props,
-  parent?: ResolvingMetadata
 ): Promise<Metadata> {
   // read route params
   const id = params.postId
