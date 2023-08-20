@@ -2,21 +2,14 @@ import './globals.css'
 import { Maven_Pro } from 'next/font/google'
 import { Metadata } from 'next'        
 import Link from "next/link"
-import TagManager from 'react-gtm-module'
+import Analytics from '@/libs/analytics'
+import { Suspense } from 'react'
 
 const maven = Maven_Pro({ weight: '900', subsets: ['latin'], display: 'swap' })
 
 export const metadata: Metadata = {
   title: 'days of eedamame',
   description: 'days of eedamame',
-}
-
-if (!process.env.GTM_ID) {
-  const tagManagerArgs = {
-    gtmId: process.env.GTM_ID || ''
-  }
-
-  TagManager.initialize(tagManagerArgs)
 }
 
 export default function RootLayout({
@@ -27,6 +20,9 @@ export default function RootLayout({
   return (
     <html lang="ja">
       <body>
+        <Suspense>
+          <Analytics />
+        </Suspense>
         <header className='em-layout-header'>
           <Link href="/" className={`${maven.className} em-layout-sitename`}>ADNKDN</Link>
         </header>
