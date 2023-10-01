@@ -8,9 +8,13 @@ export const GTM_ID = process.env.NEXT_PUBLIC_GTM_ID
 
 export const pageview = (url: string) => {
   if (typeof window.dataLayer !== "undefined") {
+    const extractedTitle = location.pathname.split('/').slice(1).shift();
     window.dataLayer.push({
       event: "pageview",
-      page: url,
+      page: {
+        url: location.pathname,
+        title: extractedTitle?.toUpperCase() ?? location.pathname,
+      }
     })
   } else {
     console.log({
