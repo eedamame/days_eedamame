@@ -11,10 +11,6 @@ export const pageview = (url: string) => {
     const extractedTitle = location.pathname.split('/').slice(1).shift();
     window.dataLayer.push({
       event: "pageview",
-      page: {
-        url: location.pathname,
-        title: extractedTitle?.toUpperCase() ?? location.pathname,
-      }
     })
   } else {
     console.log({
