@@ -18,7 +18,7 @@ export default async function StaticPage() {
      return (
       <li key={post.id}>
        <Link href={`/${post.id}`} className={`p-5 block`}>
-         <span className={`block text-xs font-bold`}>
+         <span className={`block text-xl font-bold`}>
             {post.title}
          </span>
          <span className={`text-sm text-gray-500 mb-10`}>
