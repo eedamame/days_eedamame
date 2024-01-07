@@ -41,5 +41,8 @@
   },
   "overrides": {
     "trim-newlines": "4.0.1"
+  },
+  "volta": {
+    "node": "20.10.0"
   }
 }

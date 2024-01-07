@@ -13,9 +13,9 @@ export async function generateStaticParams() {
  const { contents } = await getList();
 
  const paths = contents.map((post) => {
-  return {
-   postId: post.id,
-  };
+   return {
+     postId: post.id
+   };
  });
 
  return [...paths];

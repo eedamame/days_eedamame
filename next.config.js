@@ -5,9 +5,6 @@ dns.setDefaultResultOrder("ipv4first")
 
 const nextConfig = {
   output: 'export',
-  experimental: {
-    appDir: true,
-  },
 }
 
 module.exports = nextConfig
