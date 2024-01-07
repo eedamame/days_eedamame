@@ -2,10 +2,11 @@
 
 import Link from "next/link";
 import { getList } from "../libs/microcms";
+import { Pagination } from "../components/pagination";
 import dayjs from "dayjs";
 
 export default async function StaticPage() {
- const { contents } = await getList();
+ const { contents, totalCount } = await getList();
 
  if (!contents || contents.length === 0) {
   return <h1>No contents</h1>;
@@ -29,6 +30,9 @@ export default async function StaticPage() {
      );
     })}
    </ul>
+
+   <Pagination totalCount={ totalCount } currentPage={1} />
+
   </div>
  );
 }
