@@ -7,13 +7,26 @@ import dayjs from "dayjs";
 
 type Props = {
     params: {
-        pageNum: number
+        pageNum: string
     }
+}
+
+export async function generateStaticParams() {
+  const PER_PAGE = 10
+  const range = (start: number, end: number) => [...Array(end - start + 1)].map((_, i) => start + i)
+  const { totalCount } = await getList();
+
+  const paths = range(1, Math.ceil(totalCount / PER_PAGE)).map((number) => (
+    { pageNum: number.toString() }
+  ));
+
+  return paths;
 }
 
 export default async function StaticPage( { params }: Props) {
   const PER_PAGE = 10
-  const offset = params.pageNum > 1 ?  (Number(params.pageNum) - 1) * PER_PAGE : 0;
+  const pageNum = Number(params.pageNum)
+  const offset = pageNum > 1 ?  (pageNum - 1) * PER_PAGE : 0;
 
  const { contents, totalCount } = await getList({ offset });
 
@@ -40,7 +53,7 @@ export default async function StaticPage( { params }: Props) {
     })}
    </ul>
 
-   <Pagination totalCount={totalCount} currentPage={params.pageNum} />
+   <Pagination totalCount={totalCount} currentPage={pageNum} />
 
   </div>
  );
