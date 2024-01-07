@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
 import parse from "html-react-parser";
-import { getDetail, getList } from "../../libs/microcms";
+import { getDetail, getList, getAllContents } from "../../libs/microcms";
 import Link from "next/link";
 import dayjs from "dayjs";
 import { Metadata } from "next";
@@ -10,9 +10,8 @@ type Props = {
 }
 
 export async function generateStaticParams() {
- const { contents } = await getList();
-
- const paths = contents.map((post) => {
+ const contents = await getAllContents();
+ const paths = contents.map((post: { id: number }) => {
    return {
      postId: post.id
    };

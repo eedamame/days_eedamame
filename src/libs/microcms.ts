@@ -40,6 +40,24 @@ export const getList = async (queries?: MicroCMSQueries) => {
  return listData;
 };
 
+// ブログ記事全件を取得
+export const getAllContents: any = async (limit=10, offset=0) => {
+  const data = await client.getList<Blog>({
+    endpoint: "blogs",
+    queries: {
+      limit,
+      offset,
+    },
+  });
+
+  if ((data.offset + data.limit) < data.totalCount) {
+    const contents = await getAllContents(data.limit, data.offset + data.limit)
+    return [...data.contents, ...contents]
+  } else {
+    return data.contents
+  }
+};
+
 // ブログの詳細を取得
 export const getDetail = async (
  contentId: string,
