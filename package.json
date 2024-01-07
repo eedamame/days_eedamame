@@ -24,7 +24,7 @@
     "html-react-parser": "^3.0.16",
     "microcms-js-sdk": "^2.3.3",
     "next": "^14.0.4",
-    "postcss": "8.4.23",
+    "postcss": "^8.4.33",
     "react": "18.2.0",
     "react-dom": "18.2.0",
     "react-gtm-module": "^2.0.11",
@@ -38,5 +38,8 @@
     "reg-notify-github-plugin": "^0.12.2",
     "reg-publish-s3-plugin": "^0.12.2",
     "reg-suit": "^0.12.2"
+  },
+  "overrides": {
+    "trim-newlines": "4.0.1"
   }
 }
