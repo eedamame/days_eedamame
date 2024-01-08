@@ -6,6 +6,8 @@
   --foreground-rgb: 0, 0, 0;
   --color-background: #fcfcfc;
   --size-contentfont: 1.125rem;
+  --default-link-color: #0000ee;
+  --default-visited-link-color: #551a8b;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -21,8 +23,65 @@ body {
 }
 
 main {
-  line-height: 1.7;
+  @apply leading-9;
   font-size: var(--size-contentfont);
+
+  > h1,
+  > p {
+    @apply w-contentwidth max-w-full mx-auto;
+    max-width: calc(100vw - 40px)
+  }
+}
+
+
+.em-layout-post-body {
+  > :not(pre) {
+    @apply w-contentwidth max-w-full;
+    max-width: calc(100vw - 40px)
+  }
+
+  > :not(img) {
+    margin-right: auto;
+    margin-left: auto;
+    max-width: calc(100vw - 40px)
+  }
+
+  a {
+    color: var(--default-link-color);
+    text-decoration: underline;
+
+    &:visited {
+      color: var(--default-visited-link-color);
+    }
+  }
+
+  h2 {
+    @apply mt-[3em] mb-[1em] text-xl font-bold;
+  }
+
+  ul {
+    @apply my-[1em] list-disc list-inside;
+  }
+
+  img,
+  iframe {
+    @apply my-8 ml-auto w-contentwidth max-w-full;
+
+    &:first-child {
+      @apply mt-0;
+    }
+  }
+
+  pre {
+    @apply box-border w-contentwidth max-w-full my-8 p-4 bg-black text-white;
+  }
+
+  code:not(pre > code) {
+    @apply rounded-sm bg-slate-200;
+    padding: 0.2em 0.4em;
+    font-size: 0.8em;
+  }
+
 }
 
 .em-layout-header {
@@ -41,28 +100,4 @@ main {
   font-size: 1.5rem;
   text-align: center;
   word-break: break-all;
-}
-
-main > :not(img) {
-  margin-right: auto;
-  margin-left: auto;
-  max-width: calc(100vw - 40px)
-}
-
-main iframe {
-  width: 100%;
-}
-
-.em-layout-post-body img,
-.em-layout-post-body iframe {
-  margin: 3rem 0;
-  max-width: 100%;
-}
-
-.em-layout-post-body h2 {
-  @apply mt-[3em] mb-[1em] text-xl font-bold;
-}
-
-.em-layout-post-body ul {
-  @apply my-[1em] list-disc list-inside;
 }

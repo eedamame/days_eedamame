@@ -25,7 +25,7 @@ export default function RootLayout({
         <header className='em-layout-header'>
           <Link href="/" className={`${maven.className} em-layout-sitename`}>ADNKDN</Link>
         </header>
-        <main className='w-contentwidth max-w-full mt-[5rem] mx-auto'>
+        <main className=' mt-[5rem] mx-auto'>
           {children}
         </main>
         <footer className='mt-[5rem] mb-[1rem] text-xs text-center'>
