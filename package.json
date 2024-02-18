@@ -34,7 +34,6 @@
     "typescript": "5.0.4"
   },
   "devDependencies": {
-    "@types/rss": "^0.0.32",
     "playwright": "^1.39.0",
     "reg-keygen-git-hash-plugin": "^0.12.2",
     "reg-notify-github-plugin": "^0.12.2",
