@@ -35,7 +35,7 @@ export default async function StaticPage( { params }: Props) {
  }
 
  return (
-  <div>
+  <div className="w-contentwidth max-w-full mx-auto">
    <ul className={`divide-y`}>
     {contents.map((post) => {
      return (
