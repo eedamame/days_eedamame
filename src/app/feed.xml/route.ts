@@ -1,5 +1,5 @@
 import { Feed } from "feed";
-import { getList } from "../../libs/microcms"
+import { getAllContents } from "../../libs/microcms"
 
 export async function GET() {
 
@@ -17,9 +17,9 @@ export async function GET() {
     }
   });
 
-  const { contents } = await getList();
+  const { contents } = await getAllContents();
 
-  contents.forEach(post => {
+  contents.forEach((post: { title: any; id: any; publishedAt: any; }) => {
     feed.addItem({
       title: post.title,
       id: post.id,
