@@ -17,7 +17,7 @@ export async function GET() {
     }
   });
 
-  const { contents } = await getAllContents();
+  const contents = await getAllContents();
 
   contents.forEach((post: Blog) => {
     feed.addItem({
