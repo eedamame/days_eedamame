@@ -49,9 +49,15 @@ main {
   a {
     color: var(--default-link-color);
     text-decoration: underline;
+    @apply dark:text-sky-200;
+
+    &:hover {
+      text-decoration: none;
+    }
 
     &:visited {
       color: var(--default-visited-link-color);
+      @apply dark:text-sky-500;
     }
   }
 
@@ -77,7 +83,7 @@ main {
   }
 
   code:not(pre > code) {
-    @apply rounded-sm bg-slate-200;
+    @apply rounded-sm bg-slate-200 dark:bg-black;
     padding: 0.2em 0.4em;
     font-size: 0.8em;
   }
