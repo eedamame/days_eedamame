@@ -88,6 +88,9 @@ main {
     font-size: 0.8em;
   }
 
+  blockquote {
+    @apply my-4 py-4 px-8 border-l-4 border-l-gray-400 bg-gray-700;
+  }
 }
 
 .em-layout-header {
