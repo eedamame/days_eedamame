@@ -89,7 +89,7 @@ main {
   }
 
   blockquote {
-    @apply my-4 py-4 px-8 border-l-4 border-l-gray-400 bg-gray-700;
+    @apply my-4 py-4 px-8 border-l-4 border-l-gray-300 bg-gray-100 dark:border-l-gray-400 dark:bg-gray-700;
   }
 }
 
