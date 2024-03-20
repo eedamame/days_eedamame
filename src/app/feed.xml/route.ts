@@ -20,11 +20,13 @@ export async function GET() {
   const contents = await getAllContents();
 
   contents.forEach((post: Blog) => {
+    console.log('post', post);
     feed.addItem({
       title: post.title,
       id: post.id,
       link: `https://adnkdn.eedama.me/${post.id}`,
       date: new Date(post.publishedAt || ''),
+      //"content:encoded": 
     })
   });
 
