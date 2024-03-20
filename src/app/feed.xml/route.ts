@@ -25,6 +25,7 @@ export async function GET() {
       id: post.id,
       link: `https://adnkdn.eedama.me/${post.id}`,
       date: new Date(post.publishedAt || ''),
+      content: post.content,
     })
   });
 
