@@ -9,6 +9,9 @@ const maven = Maven_Pro({ weight: '900', subsets: ['latin'], display: 'swap' })
 
 export const metadata: Metadata = {
   title: process.env.NEXT_PUBLIC_SITE_TITLE,
+  openGraph: {
+    title: process.env.NEXT_PUBLIC_SITE_TITLE, 
+  }
 }
 
 export default function RootLayout({
