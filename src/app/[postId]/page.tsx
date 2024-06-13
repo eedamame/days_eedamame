@@ -33,6 +33,8 @@ export async function generateMetadata(
     title: post.title + " | " + process.env.NEXT_PUBLIC_SITE_TITLE,
     openGraph: {
       title: post.title, 
+      siteName: process.env.NEXT_PUBLIC_SITE_TITLE,
+      url: "https://adnkdn.eedama.me/" + id,
     }
   }
 }
