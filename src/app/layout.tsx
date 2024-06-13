@@ -11,6 +11,8 @@ export const metadata: Metadata = {
   title: process.env.NEXT_PUBLIC_SITE_TITLE,
   openGraph: {
     title: process.env.NEXT_PUBLIC_SITE_TITLE, 
+    siteName: process.env.NEXT_PUBLIC_SITE_TITLE,
+    url: "https://adnkdn.eedama.me",
   }
 }
 
