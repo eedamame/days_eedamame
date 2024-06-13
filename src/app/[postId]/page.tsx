@@ -31,6 +31,9 @@ export async function generateMetadata(
  
   return {
     title: post.title + " | " + process.env.NEXT_PUBLIC_SITE_TITLE,
+    openGraph: {
+      title: post.title, 
+    }
   }
 }
 
