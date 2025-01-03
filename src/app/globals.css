@@ -20,6 +20,7 @@
 body {
   background: var(--color-background);
   color: rgb(var(--foreground-rgb));
+  overflow-wrap: break-word;
 }
 
 main {
