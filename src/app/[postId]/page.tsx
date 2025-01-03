@@ -54,6 +54,9 @@ export default async function StaticDetailPage({
   <>
    <h1 className={`text-3xl font-bold mb-3`}>{post.title}</h1>
    <p className={`text-sm text-gray-500 mb-10`}>{dayjs(post.publishedAt).format('YYYY-MM-DD')}</p>
+   {post.eyecatch && (
+    <p className="mb-10"><img src={post.eyecatch.url} alt="" /></p>
+   )}
    <div className="em-layout-post-body">{parse(post.content)}</div>
    <p className="mt-10 text-sm text-center">
      <Link href="/" className={`justify-center text-gray-500 flex align-middle dark:text-white`}>
