@@ -63,7 +63,15 @@ main {
   }
 
   h2 {
+    @apply mt-[3em] mb-[1em] text-2xl font-bold;
+  }
+
+  h3 {
     @apply mt-[3em] mb-[1em] text-xl font-bold;
+  }
+
+  h4 {
+    @apply mt-[3em] mb-[1em] text-lg font-bold;
   }
 
   ul {
