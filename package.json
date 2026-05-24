@@ -42,8 +42,5 @@
   "overrides": {
     "trim-newlines": "4.0.1"
   },
-  "engines": {
-    "node": ">=26"
-  },
   "packageManager": "pnpm@11.1.3"
 }
