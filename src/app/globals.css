@@ -135,6 +135,7 @@ main {
 .em-layout-tagline {
   display: block;
   margin: auto;
+  padding-bottom: 0.5rem;
   line-height: 1.1;
   font-size: 0.75rem;
   text-align: center;
