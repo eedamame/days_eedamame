@@ -1,8 +1,9 @@
 import './globals.css'
 import { Maven_Pro } from 'next/font/google'
-import { Metadata } from 'next'        
+import { Metadata } from 'next'
 import Link from "next/link"
 import Analytics from '@/libs/analytics'
+import FooterAboutLink from '@/components/FooterAboutLink'
 import { Suspense } from 'react'
 
 const maven = Maven_Pro({ weight: '900', subsets: ['latin'], display: 'swap' })
@@ -34,8 +35,11 @@ export default function RootLayout({
         <main className=' mt-[5rem] mx-auto'>
           {children}
         </main>
-        <footer className='mt-[5rem] mb-[1rem] text-xs text-center'>
-          &copy; eedamame
+        <footer className='mt-[5rem] mb-[1rem] text-center'>
+          <FooterAboutLink />
+          <small className='text-xs'>
+            &copy; eedamame
+          </small>
         </footer>
       </body>
     </html>
