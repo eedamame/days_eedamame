@@ -29,6 +29,7 @@ export default function RootLayout({
         </Suspense>
         <header className='em-layout-header'>
           <Link href="/" className={`${maven.className} em-layout-sitename`}>ADNKDN</Link>
+          <p className='em-layout-tagline'>ああでもない、こうでもない</p>
         </header>
         <main className=' mt-[5rem] mx-auto'>
           {children}

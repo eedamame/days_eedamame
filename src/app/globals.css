@@ -131,3 +131,12 @@ main {
   text-align: center;
   word-break: break-all;
 }
+
+.em-layout-tagline {
+  display: block;
+  margin: auto;
+  line-height: 1.1;
+  font-size: 0.75rem;
+  text-align: center;
+  color: #999;
+}
