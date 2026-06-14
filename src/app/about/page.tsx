@@ -5,9 +5,10 @@ export async function generateMetadata(): Promise<Metadata> {
   return {
     title: "ADNKDNとは | " + process.env.NEXT_PUBLIC_SITE_TITLE,
     openGraph: {
-      title: "ADNKDNとは", 
+      title: "ADNKDNとは",
       siteName: process.env.NEXT_PUBLIC_SITE_TITLE,
       url: "https://adnkdn.eedama.me/about",
+      images: ["https://adnkdn.eedama.me/ogp/default.png"],
     }
   }
 }

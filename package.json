@@ -4,7 +4,8 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
+    "generate-ogp": "tsx --env-file=.env.local scripts/generate-ogp.ts",
+    "build": "pnpm generate-ogp && next build",
     "start": "next start",
     "lint": "next lint",
     "reg-suit": "reg-suit",
@@ -33,11 +34,14 @@
     "typescript": "5.0.4"
   },
   "devDependencies": {
+    "@resvg/resvg-js": "^2.6.2",
     "playwright": "^1.39.0",
     "reg-keygen-git-hash-plugin": "^0.12.2",
     "reg-notify-github-plugin": "^0.12.2",
     "reg-publish-s3-plugin": "^0.12.2",
-    "reg-suit": "^0.12.2"
+    "reg-suit": "^0.12.2",
+    "satori": "^0.26.0",
+    "tsx": "^4.22.4"
   },
   "overrides": {
     "trim-newlines": "4.0.1"

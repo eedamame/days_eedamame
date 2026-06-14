@@ -21,6 +21,36 @@ You can start editing the page by modifying `app/page.tsx`. The page auto-update
 
 This project uses [`next/font`](https://nextjs.org/docs/basic-features/font-optimization) to automatically optimize and load Inter, a custom Google Font.
 
+## OGP画像の生成
+
+記事ごとのOGP画像をビルド前に自動生成します（`satori` + `@resvg/resvg-js` を使用）。
+
+### 初回セットアップ
+
+以下のファイルを用意してください。
+
+| ファイルパス | 内容 |
+|---|---|
+| `public/logo.png` | ロゴ画像（PNG） |
+| `public/fonts/NotoSansJP-Bold.ttf` | [Google Fonts](https://fonts.google.com/ndownload/family/Noto+Sans+JP) から Noto Sans JP の Bold をダウンロード |
+
+### コマンド
+
+```bash
+# 未生成のOGP画像だけ生成（新規記事のみ）
+pnpm generate-ogp
+
+# デザイン変更後などに全件再生成
+pnpm generate-ogp --force
+
+# 任意のタイトルでプレビュー画像を1枚だけ生成（public/ogp/preview.png）
+pnpm generate-ogp --title "タイトルのテスト"
+```
+
+`pnpm build` 実行時は `generate-ogp` が自動的に先に走ります（既存画像はスキップされるためビルド時間は最小限です）。
+
+生成された画像は `public/ogp/` に保存されます。
+
 ## Learn More
 
 To learn more about Next.js, take a look at the following resources:
