@@ -1,3 +1,6 @@
+import { config } from 'dotenv';
+config({ path: '.env.local', override: false });
+
 import fs from 'fs';
 import path from 'path';
 import satori from 'satori';
