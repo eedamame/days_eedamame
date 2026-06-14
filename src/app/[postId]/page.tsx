@@ -4,9 +4,21 @@ import { getDetail, getList, getAllContents } from "../../libs/microcms";
 import Link from "next/link";
 import dayjs from "dayjs";
 import { Metadata } from "next";
- 
+
 type Props = {
   params: { postId: string }
+}
+
+function extractPlainText(html: string): string {
+  return html.replace(/<[^>]*>/g, '').trim();
+}
+
+function getDescription(content: string, maxLength: number = 150): string {
+  const plainText = extractPlainText(content);
+  if (plainText.length > maxLength) {
+    return plainText.substring(0, maxLength) + '...';
+  }
+  return plainText;
 }
 
 export async function generateStaticParams() {
@@ -19,24 +31,42 @@ export async function generateStaticParams() {
 
  return [...paths];
 }
- 
+
 export async function generateMetadata(
   { params }: Props,
 ): Promise<Metadata> {
   // read route params
   const id = params.postId
- 
+
   // fetch data
   const post = await getDetail(params.postId);
- 
+  const description = getDescription(post.content);
+
   return {
     title: post.title + " | " + process.env.NEXT_PUBLIC_SITE_TITLE,
+    description,
     openGraph: {
+      type: 'article',
       title: post.title,
+      description,
       siteName: process.env.NEXT_PUBLIC_SITE_TITLE,
       url: "https://adnkdn.eedama.me/" + id,
+      images: [
+        {
+          url: `https://adnkdn.eedama.me/ogp/${id}.png`,
+          width: 1200,
+          height: 630,
+          type: 'image/png',
+        }
+      ],
+      locale: 'ja_JP',
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: post.title,
+      description,
       images: [`https://adnkdn.eedama.me/ogp/${id}.png`],
-    }
+    },
   }
 }
 

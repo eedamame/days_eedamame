@@ -10,12 +10,29 @@ const maven = Maven_Pro({ weight: '900', subsets: ['latin'], display: 'swap' })
 
 export const metadata: Metadata = {
   title: process.env.NEXT_PUBLIC_SITE_TITLE,
+  description: 'ああでもない、こうでもない',
   openGraph: {
+    type: 'website',
     title: process.env.NEXT_PUBLIC_SITE_TITLE,
+    description: 'ああでもない、こうでもない',
     siteName: process.env.NEXT_PUBLIC_SITE_TITLE,
     url: "https://adnkdn.eedama.me",
+    images: [
+      {
+        url: "https://adnkdn.eedama.me/ogp/default.png",
+        width: 1200,
+        height: 630,
+        type: 'image/png',
+      }
+    ],
+    locale: 'ja_JP',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: process.env.NEXT_PUBLIC_SITE_TITLE,
+    description: 'ああでもない、こうでもない',
     images: ["https://adnkdn.eedama.me/ogp/default.png"],
-  }
+  },
 }
 
 export default function RootLayout({

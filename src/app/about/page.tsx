@@ -4,12 +4,29 @@ import { Metadata } from "next";
 export async function generateMetadata(): Promise<Metadata> {
   return {
     title: "ADNKDNとは | " + process.env.NEXT_PUBLIC_SITE_TITLE,
+    description: "本や展示などをきっかけに、そのとき思ったことを書いています。",
     openGraph: {
+      type: 'website',
       title: "ADNKDNとは",
+      description: "本や展示などをきっかけに、そのとき思ったことを書いています。",
       siteName: process.env.NEXT_PUBLIC_SITE_TITLE,
       url: "https://adnkdn.eedama.me/about",
+      images: [
+        {
+          url: "https://adnkdn.eedama.me/ogp/default.png",
+          width: 1200,
+          height: 630,
+          type: 'image/png',
+        }
+      ],
+      locale: 'ja_JP',
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: "ADNKDNとは",
+      description: "本や展示などをきっかけに、そのとき思ったことを書いています。",
       images: ["https://adnkdn.eedama.me/ogp/default.png"],
-    }
+    },
   }
 }
 
