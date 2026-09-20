@@ -452,7 +452,7 @@ export function splitSentences(text: string): string[] {
 export function classifyEnding(sentence: string): Ending {
   const body = sentence.replace(/[。！？]+$/, "").replace(/[ねよな]$/, "");
 
-  if (/(かな|かなあ|かも|かもしれない|だろう|でしょう|気がす|気がし|ような気)$/.test(body)) {
+  if (/(かな|かなあ|かも|かもしれない|だろう|でしょう|気がする|気がした|気がしている|気がしていた|ような気がする)$/.test(body)) {
     return "hedge";
   }
   if (/(と思う|と思った|と思っている|感じる|感じた)$/.test(body)) {
