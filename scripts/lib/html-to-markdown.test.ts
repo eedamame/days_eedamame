@@ -60,3 +60,42 @@ test("強調は ** と * に変換する", () => {
 test("空白だけの段落は落とす", () => {
   assert.equal(htmlToMarkdown("<p>&nbsp;</p><p>本文</p>"), "本文");
 });
+
+test("ネストしたリストを失わない（インデントで入れ子を表現）", () => {
+  assert.equal(
+    htmlToMarkdown("<ul><li>親<ul><li>子</li></ul></li><li>次</li></ul>"),
+    "- 親\n  - 子\n- 次"
+  );
+});
+
+test("pre/code はフェンス付きコードブロックにする", () => {
+  assert.equal(
+    htmlToMarkdown("<pre><code>const a = 1;\nconst b = 2;</code></pre>"),
+    "```\nconst a = 1;\nconst b = 2;\n```"
+  );
+});
+
+test("h1 は # にする", () => {
+  assert.equal(htmlToMarkdown("<h1>大見出し</h1>"), "# 大見出し");
+});
+
+test("iframe は埋め込みリンクとして残す", () => {
+  assert.equal(
+    htmlToMarkdown('<iframe src="https://open.spotify.com/embed/x" width="100%"></iframe>'),
+    "[embed](https://open.spotify.com/embed/x)"
+  );
+});
+
+test("ホワイトリスト外の要素の本文を落とさない", () => {
+  assert.equal(
+    htmlToMarkdown("<p>前</p><div>宙に浮いたテキスト</div><p>後</p>"),
+    "前\n\n宙に浮いたテキスト\n\n後"
+  );
+});
+
+test("script/style の中身は捨てる", () => {
+  assert.equal(
+    htmlToMarkdown("<p>本文</p><script>alert(1)</script>"),
+    "本文"
+  );
+});
