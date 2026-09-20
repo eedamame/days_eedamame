@@ -36,3 +36,6 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 .reg
+
+# superpowers SDD ワークスペース（作業用スクラッチ）
+/.superpowers
