@@ -31,6 +31,8 @@ VRT（`pnpm test` → `pnpm vrt`）は **開発サーバーが起動している
 
 OGP 生成には `public/logo.png` と `public/fonts/NotoSansJP-Bold.ttf` が必要（どちらも無ければスクリプトが明示的にエラーを出す）。reg-suit の S3 publish には `.envrc` の AWS 認証情報を使う。
 
+Amazonアフィリエイトカード（`scripts/fetch-amazon-products.ts`）用に `AMAZON_CREATORS_API_CLIENT_ID` / `AMAZON_CREATORS_API_CLIENT_SECRET` / `AMAZON_CREATORS_API_PARTNER_TAG` は**任意**。未設定でもビルドは失敗せず、記事中のAmazonリンクはPRバッジ付きの簡易カードにフォールバックする（詳細は「Amazonアフィリエイトカード」節）。本番ビルドはCloudflare Pages側で行われる（デプロイ節参照）ため、これらの変数もそちらのプロジェクト設定に登録する必要がある（このリポジトリ内に設定箇所はない）。
+
 ## アーキテクチャ
 
 ### データ取得層 (`src/libs/microcms.ts`)
@@ -47,7 +49,7 @@ OGP 生成には `public/logo.png` と `public/fonts/NotoSansJP-Bold.ttf` が必
 
 - `page.tsx` — 1ページ目の記事一覧
 - `page/[pageNum]/page.tsx` — 2ページ目以降。**`PER_PAGE = 10` が `page/[pageNum]/page.tsx` と `components/pagination.tsx` の両方にハードコードされている**ので、変更時は両方直すこと。
-- `[postId]/page.tsx` — 記事詳細。`generateStaticParams` で全記事分を静的生成し、本文 HTML は `html-react-parser` の `parse()` でそのまま描画する。
+- `[postId]/page.tsx` — 記事詳細。`generateStaticParams` で全記事分を静的生成し、本文 HTML は `html-react-parser` の `parse()` で描画する。`replace` オプションでAmazonリンクの `<a>` タグを `AmazonProductCard` に差し替えている（詳細は「Amazonアフィリエイトカード」節）。
 - `feed.xml/route.ts` — RSS2。静的エクスポートされ `/feed.xml` として配信される。
 - `about/page.tsx` — サイト紹介の静的ページ。
 
@@ -58,6 +60,14 @@ OGP 生成には `public/logo.png` と `public/fonts/NotoSansJP-Bold.ttf` が必
 satori で JSX ではなく**プレーンオブジェクトの要素ツリー**を組み立て → SVG → `@resvg/resvg-js` で PNG 化し `public/ogp/` に保存。既存ファイルはスキップするので、デザインを変えたら `--force` が必須。`default.png` はタイトル無しの汎用画像で、トップ／about が参照する。ビルド前に自動実行される（`pnpm build`）。
 
 Next.js の外で動く単独スクリプトのため、自前で `dotenv` で `.env.local` を読み込んでいる（CI では既に env がセット済みなので `override: false`）。`@resvg/resvg-js` はネイティブビルドが必要で、`pnpm-workspace.yaml` の `allowBuilds` で明示的に許可されている。
+
+### Amazonアフィリエイトカード (`scripts/fetch-amazon-products.ts`, `src/components/AmazonProductCard.tsx`)
+
+記事本文中の通常の `<a href>` がAmazonドメイン（`amazon.co.jp` 等 / `amzn.to`）を指していれば、`[postId]/page.tsx` の `parse()` の `replace` オプションで自動的に `AmazonProductCard` に差し替わる。CMS側に専用フィールド・記法は不要。判定・ASIN抽出は `src/libs/amazonLink.ts`（純粋関数、I/Oなし）。
+
+サイトは `output: 'export'` で実行時サーバーが無いため、商品の画像・価格はビルド前に `pnpm fetch-amazon-products`（`generate-ogp` と同様の単独スクリプト。`pnpm build` から自動実行）が **Creators API**（OAuth2 client_credentials + REST。旧 Product Advertising API 5 (PA-API) は廃止済みで呼び出すとHTTP 403になるため使用不可）で取得し、`data/amazon-products.json`（コミット対象）に書き込む。公式Node SDKは手動配布のため、依存を増やさず標準`fetch`で直接呼んでいる。ページ描画時はこのJSONを読むだけで外部通信は行わない。`AMAZON_CREATORS_API_*` が未設定、または個々のASINの取得に失敗した場合もビルドは止まらず、該当リンクは画像・価格なしの簡易カード（PRバッジのみ）にフォールバックする——**PRバッジは常に表示**され、リッチ/簡易どちらの状態かに関わらずステマ規制対応の明示は欠けない。
+
+`globals.css` の `.em-layout-post-body a` / `img` の共通スタイルはカード内の `<a>`/`<img>` にも掛かってしまう（下線・幅制約など）ため、`em-amazon-card` / `em-amazon-card-image` クラスで明示的に上書きしている。カードのデザインを変える際はこの上書きルールとの整合に注意。
 
 ### スタイル
 

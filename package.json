@@ -5,7 +5,8 @@
   "scripts": {
     "dev": "next dev",
     "generate-ogp": "tsx scripts/generate-ogp.ts",
-    "build": "pnpm generate-ogp && next build",
+    "fetch-amazon-products": "tsx scripts/fetch-amazon-products.ts",
+    "build": "pnpm generate-ogp && pnpm fetch-amazon-products && next build",
     "start": "next start",
     "lint": "next lint",
     "reg-suit": "reg-suit",

@@ -24,6 +24,11 @@ pnpm install
 | `MICROCMS_API_KEY` | microCMS の API キー |
 | `NEXT_PUBLIC_SITE_TITLE` | サイトタイトル（メタ情報に使用） |
 | `NEXT_PUBLIC_GTM_ID` | Google Tag Manager のコンテナ ID |
+| `AMAZON_CREATORS_API_CLIENT_ID` | （任意）Amazon Creators API の Credential ID。Amazonアフィリエイトカードの画像・価格表示に使用 |
+| `AMAZON_CREATORS_API_CLIENT_SECRET` | （任意）Amazon Creators API の Credential Secret |
+| `AMAZON_CREATORS_API_PARTNER_TAG` | （任意）Amazonアソシエイトのパートナータグ |
+
+`AMAZON_CREATORS_API_*` は未設定でもビルドは通り、記事中のAmazonリンクはPRバッジのみの簡易カードで表示される（詳細は「Amazonアフィリエイトカード」節）。旧Product Advertising API (PA-API) は廃止済みのため使用していない。
 
 VRT の結果を S3 に publish する際は、`.envrc` の AWS 認証情報（`AWS_ACCESS_KEY_ID` / `AWS_SECRET_ACCESS_KEY`）も必要。
 
@@ -40,9 +45,10 @@ OGP 画像の生成に以下のファイルが必要。
 
 ```bash
 pnpm dev            # 開発サーバー（http://localhost:3000）
-pnpm build          # generate-ogp → next build（out/ に静的出力）
+pnpm build          # generate-ogp → fetch-amazon-products → next build（out/ に静的出力）
 pnpm lint           # next lint
 pnpm generate-ogp   # OGP画像の生成
+pnpm fetch-amazon-products  # Amazonアフィリエイトカードの商品データ取得
 pnpm test           # Playwright でスクリーンショットを撮影（VRT用）
 pnpm vrt            # reg-suit で画像差分を比較
 ```
@@ -59,13 +65,18 @@ src/
 │   ├── feed.xml/route.ts     # RSS2フィード
 │   ├── layout.tsx            # 共通レイアウト（ヘッダー・フッター・GTM）
 │   └── globals.css           # Tailwind + 記事本文のスタイル
-├── components/               # Pagination / FooterAboutLink
+├── components/               # Pagination / FooterAboutLink / AmazonProductCard
 └── libs/
     ├── microcms.ts           # microCMS クライアントと記事取得
+    ├── amazonLink.ts         # Amazonリンク判定・ASIN抽出
+    ├── amazonProductCache.ts # data/amazon-products.jsonの参照
     ├── analytics.js          # GTM の埋め込み
     └── gtm.ts                # pageview イベントの送信
 scripts/
-└── generate-ogp.ts           # OGP画像生成スクリプト
+├── generate-ogp.ts           # OGP画像生成スクリプト
+└── fetch-amazon-products.ts  # Amazon商品データ取得スクリプト
+data/
+└── amazon-products.json      # 取得済みAmazon商品データのキャッシュ（コミット対象）
 ```
 
 ### 記事の取得
@@ -104,6 +115,17 @@ pnpm generate-ogp --title "タイトルのテスト"
 ```
 
 `pnpm build` 時に自動的に先に実行される。**既存の画像はスキップされる**ため、デザインを変更したときは `--force` を付けること。
+
+## Amazonアフィリエイトカード
+
+記事本文中の通常のAmazonリンク（`amazon.co.jp` / `amzn.to` など）を、画像・価格付きのリッチなカード表示に自動変換する。CMS側での特別な記法は不要——普段どおりリンクを貼るだけでよい。
+
+```bash
+pnpm fetch-amazon-products          # 未取得のASINだけ商品データを取得
+pnpm fetch-amazon-products --force  # 全件再取得
+```
+
+`pnpm build` 時に自動的に先に実行され、結果は `data/amazon-products.json` にコミットされる。商品データの取得には Amazon **Creators API**（OAuth2 + REST。旧PA-APIは廃止済み）を使用する。`AMAZON_CREATORS_API_CLIENT_ID` / `AMAZON_CREATORS_API_CLIENT_SECRET` / `AMAZON_CREATORS_API_PARTNER_TAG` が未設定、または個別の商品取得に失敗した場合もビルドは失敗せず、該当リンクは画像・価格なしの簡易カードにフォールバックする。どちらの状態でも「PR」バッジは必ず表示される。
 
 ## Visual Regression Test
 
