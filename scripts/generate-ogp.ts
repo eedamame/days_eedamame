@@ -5,7 +5,11 @@ import fs from 'fs';
 import path from 'path';
 import satori from 'satori';
 import { Resvg } from '@resvg/resvg-js';
-import { getAllContents, type Blog } from '../src/libs/microcms';
+// microcms.tsは環境変数を読んで即座にthrowする副作用を持つため、
+// staticなimportにすると（値として使う限り）ESMのホイスティングにより
+// 上のconfig()より先に評価されてしまう。requireで明示的に順序を保証する。
+import type { Blog } from '../src/libs/microcms';
+const { getAllContents } = require('../src/libs/microcms');
 
 const WIDTH = 1200;
 const HEIGHT = 630;
