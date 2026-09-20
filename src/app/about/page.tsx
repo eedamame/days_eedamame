@@ -67,6 +67,10 @@ export default async function AboutPage() {
     <p className="mb-4">
       eedamame（えだまめ） <a href="https://twitter.com/eedamame" className="underline hover:no-underline" rel="noopener noreferrer" target="_blank">@eedamame (X)</a>
     </p>
+
+    <p className="text-sm text-gray-500 dark:text-gray-400">
+      当ブログはAmazonアソシエイト・プログラムの参加者です。記事中のAmazonへのリンク（PR表示のあるもの）から購入いただくと、適格販売に応じて紹介料を得ることがあります。
+    </p>
   </div>
  );
 }
