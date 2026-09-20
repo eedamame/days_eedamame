@@ -1,11 +1,34 @@
 export type Ending = "hedge" | "thought" | "polite" | "noun" | "assertive" | "other";
 
 export function splitSentences(text: string): string[] {
-  return text
-    .split("\n")
-    .map((line) => line.trim())
-    .filter((line) => line.length > 0)
-    .filter((line) => !/^(#{1,4} |> |- |\d+\. |!\[)/.test(line))
+  const proseLines: string[] = [];
+  let inFence = false;
+
+  for (const rawLine of text.split("\n")) {
+    const line = rawLine.trim();
+
+    // フェンス行自体とその中身は地の文として扱わない（開始・終了の両方でトグル）。
+    if (/^```/.test(line)) {
+      inFence = !inFence;
+      continue;
+    }
+    if (inFence) continue;
+
+    if (line.length === 0) continue;
+    if (/^(#{1,4} |> |- |\d+\. |!\[)/.test(line)) continue;
+
+    // 行全体が Markdown リンクだけで構成されている行（連結されたリンクの羅列も含む）を除外する。
+    // 文中に埋め込まれたリンクはリンク部分を取り除いても地の文が残るため、ここでは落ちない。
+    const withoutLinks = line.replace(/\[[^\]]*\]\([^)]*\)/g, "").trim();
+    if (withoutLinks.length === 0) continue;
+
+    // Markdown リンク記法を使わない裸の URL 行も除外する。
+    if (/^https?:\/\/\S+$/.test(line)) continue;
+
+    proseLines.push(line);
+  }
+
+  return proseLines
     .flatMap((line) => line.split(/(?<=[。！？])/))
     .map((sentence) => sentence.trim())
     .filter((sentence) => sentence.length > 0);

@@ -18,6 +18,34 @@ test("見出し行と引用行は除外する", () => {
   assert.deepEqual(splitSentences("## 見出し\n本文。\n> 引用"), ["本文。"]);
 });
 
+test("Markdownリンクだけの行は除外する", () => {
+  assert.deepEqual(
+    splitSentences("本文1。\n[https://example.com](https://example.com)\n本文2。"),
+    ["本文1。", "本文2。"]
+  );
+});
+
+test("裸のURLだけの行は除外する", () => {
+  assert.deepEqual(
+    splitSentences("本文1。\nhttps://example.com/path?query=1\n本文2。"),
+    ["本文1。", "本文2。"]
+  );
+});
+
+test("コードブロックの中身はフェンスごと除外する", () => {
+  assert.deepEqual(
+    splitSentences("前口上。\n```js\nconst x = 1;\nconsole.log(x);\n```\n後書き。"),
+    ["前口上。", "後書き。"]
+  );
+});
+
+test("文中に埋め込まれたリンクは除外しない", () => {
+  assert.deepEqual(
+    splitSentences("これは[リンク](https://example.com)を含む文。"),
+    ["これは[リンク](https://example.com)を含む文。"]
+  );
+});
+
 test("かな・気がする は推量に分類する", () => {
   assert.equal(classifyEnding("手札をひとつ手に入れられたかな。"), "hedge");
   assert.equal(classifyEnding("他に適用できるやり方ではない気がしている。"), "hedge");
