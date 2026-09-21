@@ -18,12 +18,18 @@ description: days.eedamame.com のブログ記事を、既存86記事から抽�
 
 | モード | 必ず読む | 条件つきで読む |
 | --- | --- | --- |
-| A リライト・推敲 | `references/style-guide.md`（全体） | `references/examples.md`：導入か締めを書き直すとき、その型の節だけ |
-| B メモから下書き | `references/style-guide.md`（全体）<br>`references/structure-patterns.md` | `references/examples.md`：型が決まって本文を書く段で、その型の節だけ |
+| A リライト・推敲 | `references/style-guide.md`（全体） | `references/examples.md`：導入か締めを書き直すとき。取る節は下の「`examples.md` はどこを取るか」 |
+| B メモから下書き | `references/style-guide.md`（全体）<br>`references/structure-patterns.md` | `references/examples.md`：型が決まって本文を書く段で。取る節は下の「`examples.md` はどこを取るか」 |
 | C タイトル・構成案 | `references/style-guide.md` の **0・A・D のみ**（B/C のテクスチャと長い抜粋は要らない）<br>`references/structure-patterns.md` | なし |
 | HTML化 | `references/microcms-html.md` | なし |
 
 `references/microcms-html.md` は HTML を頼まれたときだけ読む。文体のモードでは読まない。
+
+**`examples.md` はどこを取るか。** 全体は読まない。要る箇所の節だけ取る。**節の分かれ方が場所ごとに違う**ので、引き方も変わる。
+
+- **導入（`## 1.`）** — 記事の型で分かれている。その記事の型の節だけ取る。
+- **締め（`## 5.`）** — 締め方で分かれている（言い切り／余韻／次につなげる／本題と無関係の一行。最後のは日記だけ）。**記事の型では引けない。** 狙う締め方の節だけ取る。モードAなら下書きが今やっている締め方、モードBで迷うなら型ごとの締め方が `structure-patterns.md` の「9. この型でどう書き出すか（早見）」にある。
+- **体験の描写（`## 2.`）／気づきの言語化（`## 3.`）／自分を疑う一段（`## 4.`）** — 分かれていない。その節をまるごと取る。その箇所を書く・直すときだけ。
 
 ## 守ること（全モード共通）
 
