@@ -42,7 +42,7 @@ async function main(): Promise<void> {
       publishedAt,
       file,
       chars: body.replace(/\s/g, "").length,
-      headings: (body.match(/^## /gm) ?? []).length,
+      headings: (body.match(/^#{1,4} /gm) ?? []).length,
     };
   });
 
