@@ -51,6 +51,33 @@ pnpm generate-ogp --title "タイトルのテスト"
 
 生成された画像は `public/ogp/` に保存されます。
 
+## ブログ文体スキル
+
+既存記事から抽出した文体で記事を書くための Claude Code スキルです（`.claude/skills/blog-style/`）。Claude Code で「ブログ書きたい」「この下書き直して」などと頼むと起動します。
+
+| モード | 何をするか |
+|---|---|
+| A リライト・推敲 | 書きかけの下書きを、語尾・語順・改行の粒度で整える |
+| B メモから下書き | ネタやメモから記事の型と構成案を出し、合意してから本文を書く |
+| C タイトル・構成案 | タイトル5案と構成2案だけを出す（本文は書かない） |
+
+文体の記述そのものは `.claude/skills/blog-style/references/` にあります（文体ガイド・構成テンプレート・文例集・microCMS向けHTML変換表）。
+
+### コマンド
+
+```bash
+# microCMS から記事本文を取得し、Markdown に変換して .blog-corpus/ に保存
+pnpm fetch-corpus
+
+# .blog-corpus/ を解析して文体の統計（文字数・一文の長さ・文末比率・見出し）を出す
+pnpm analyze-style
+
+# 上記スクリプトが使う HTML→Markdown 変換と文体解析ロジックのユニットテスト
+pnpm test:unit
+```
+
+記事が増えたら `pnpm fetch-corpus && pnpm analyze-style` を実行し、出力を見ながら `references/` を見直します。
+
 ## Learn More
 
 To learn more about Next.js, take a look at the following resources:
