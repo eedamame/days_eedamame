@@ -11,7 +11,10 @@
     "lint": "next lint",
     "reg-suit": "reg-suit",
     "test": "npx playwright test",
-    "vrt": "npx reg-suit run"
+    "vrt": "npx reg-suit run",
+    "fetch-corpus": "tsx scripts/fetch-blog-corpus.ts",
+    "analyze-style": "tsx scripts/analyze-blog-style.ts",
+    "test:unit": "node --import tsx --test \"scripts/lib/*.test.ts\""
   },
   "dependencies": {
     "@playwright/test": "^1.39.0",

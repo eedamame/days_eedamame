@@ -29,6 +29,9 @@ yarn-error.log*
 .env*.local
 .envrc
 
+# blog corpus (再取得可能な派生データ)
+/.blog-corpus
+
 # vercel
 .vercel
 
@@ -36,3 +39,6 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 .reg
+
+# superpowers SDD ワークスペース（作業用スクラッチ）
+/.superpowers

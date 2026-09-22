@@ -127,6 +127,32 @@ pnpm fetch-amazon-products --force  # 全件再取得
 
 `pnpm build` 時に自動的に先に実行され、結果は `data/amazon-products.json` にコミットされる。商品データの取得には Amazon **Creators API**（OAuth2 + REST。旧PA-APIは廃止済み）を使用する。`AMAZON_CREATORS_API_CLIENT_ID` / `AMAZON_CREATORS_API_CLIENT_SECRET` / `AMAZON_CREATORS_API_PARTNER_TAG` が未設定、または個別の商品取得に失敗した場合もビルドは失敗せず、該当リンクは画像・価格なしの簡易カードにフォールバックする。どちらの状態でも「PR」バッジは必ず表示される。
 
+## ブログ文体スキル
+
+既存記事から抽出した文体で記事を書くための Claude Code スキルです（`.claude/skills/blog-style/`）。Claude Code で「ブログ書きたい」「この下書き直して」などと頼むと起動します。
+
+| モード | 何をするか |
+|---|---|
+| A リライト・推敲 | 書きかけの下書きを、語尾・語順・改行の粒度で整える |
+| B メモから下書き | ネタやメモから記事の型と構成案を出し、合意してから本文を書く |
+| C タイトル・構成案 | タイトル5案と構成2案だけを出す（本文は書かない） |
+
+文体の記述そのものは `.claude/skills/blog-style/references/` にあります（文体ガイド・構成テンプレート・文例集・microCMS向けHTML変換表）。
+
+### コマンド
+
+```bash
+# microCMS から記事本文を取得し、Markdown に変換して .blog-corpus/ に保存
+pnpm fetch-corpus
+
+# .blog-corpus/ を解析して文体の統計（文字数・一文の長さ・文末比率・見出し）を出す
+pnpm analyze-style
+
+# 上記スクリプトが使う HTML→Markdown 変換と文体解析ロジックのユニットテスト
+pnpm test:unit
+```
+
+記事が増えたら `pnpm fetch-corpus && pnpm analyze-style` を実行し、出力を見ながら `references/` を見直します。
 ## Visual Regression Test
 
 Playwright でスクリーンショットを撮り、[reg-suit](https://github.com/reg-viz/reg-suit) で差分を検出する。期待画像は S3（`eedamame-reg-suit`）に保存され、PR にコメントが投稿される。
