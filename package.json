@@ -5,15 +5,16 @@
   "scripts": {
     "dev": "next dev",
     "generate-ogp": "tsx scripts/generate-ogp.ts",
-    "fetch-corpus": "tsx scripts/fetch-blog-corpus.ts",
-    "analyze-style": "tsx scripts/analyze-blog-style.ts",
-    "build": "pnpm generate-ogp && next build",
+    "fetch-amazon-products": "tsx scripts/fetch-amazon-products.ts",
+    "build": "pnpm generate-ogp && pnpm fetch-amazon-products && next build",
     "start": "next start",
     "lint": "next lint",
     "reg-suit": "reg-suit",
     "test": "npx playwright test",
-    "test:unit": "node --import tsx --test \"scripts/lib/*.test.ts\"",
-    "vrt": "npx reg-suit run"
+    "vrt": "npx reg-suit run",
+    "fetch-corpus": "tsx scripts/fetch-blog-corpus.ts",
+    "analyze-style": "tsx scripts/analyze-blog-style.ts",
+    "test:unit": "node --import tsx --test \"scripts/lib/*.test.ts\""
   },
   "dependencies": {
     "@playwright/test": "^1.39.0",
