@@ -7,7 +7,7 @@ import path from 'path';
 // staticなimportにすると（値として使う限り）ESMのホイスティングにより
 // 上のconfig()より先に評価されてしまう。requireで明示的に順序を保証する。
 import type { Blog } from '../src/libs/microcms';
-const { getAllContents, getPostBody } = require('../src/libs/microcms');
+const { getAllContents } = require('../src/libs/microcms');
 import { analyzeAmazonUrl, extractAsinFromUrl } from '../src/libs/amazonLink';
 
 // Amazon Product Advertising API 5 (PA-API 5) は廃止され、後継の
@@ -224,7 +224,7 @@ async function main(): Promise<void> {
   const shortLinks = new Set<string>();
 
   for (const post of posts) {
-    for (const href of extractHrefs(getPostBody(post))) {
+    for (const href of extractHrefs(post.body)) {
       const info = analyzeAmazonUrl(href);
       if (!info.isAmazon) continue;
       if (info.needsRedirectResolution) {

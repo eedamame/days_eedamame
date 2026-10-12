@@ -43,9 +43,7 @@ Amazonアフィリエイトカード（`scripts/fetch-amazon-products.ts`）用�
 - `getAllContents()` — limit/offset を再帰的に辿って全記事を取得。`generateStaticParams`、RSS、OGP 生成が使う。
 - `getDetail(contentId)` — 記事詳細。
 
-記事の型は `Blog`（`id` / `title` / `content`(HTML) / `eyecatch?`）+ microCMS の日付フィールド。
-
-本文は旧リッチエディタ（`content`）から新リッチエディタ（`body`）へ移行中。本文を読むときは直接 `post.content` を触らず、`getPostBody(post)`（`body` 優先、空なら `content`）を使う。全記事の移行が済んだら `content` とこのフォールバックを削除する。 移行は `pnpm migrate-body`（既定は確認のみ、`--apply` で WRITE API 書き込み、`--id` で1記事に限定）。書き込みには blogs への PATCH 権限を持つ `MICROCMS_WRITE_API_KEY` が要る。埋め込み(iframe)等を含む記事は WRITE API で壊れるため書き込まず、手作業対象として一覧に出す。
+記事の型は `Blog`（`id` / `title` / `body`(HTML) / `eyecatch?`）+ microCMS の日付フィールド。
 
 ### ルーティング (`src/app/`)
 

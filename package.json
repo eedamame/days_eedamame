@@ -14,7 +14,6 @@
     "vrt": "npx reg-suit run",
     "fetch-corpus": "tsx scripts/fetch-blog-corpus.ts",
     "analyze-style": "tsx scripts/analyze-blog-style.ts",
-    "migrate-body": "tsx scripts/migrate-content-to-body.ts",
     "test:unit": "node --import tsx --test \"scripts/lib/*.test.ts\""
   },
   "dependencies": {

@@ -18,12 +18,12 @@ type IndexEntry = {
 };
 
 async function main(): Promise<void> {
-  const { getAllContents, getPostBody } = await import("../src/libs/microcms");
+  const { getAllContents } = await import("../src/libs/microcms");
   const posts: Blog[] = await getAllContents();
   fs.mkdirSync(OUT_DIR, { recursive: true });
 
   const index: IndexEntry[] = posts.map((post) => {
-    const body = htmlToMarkdown(getPostBody(post));
+    const body = htmlToMarkdown(post.body);
     const publishedAt = post.publishedAt ?? post.createdAt;
     const file = `${publishedAt.slice(0, 10)}-${post.id}.md`;
     const frontmatter = [
