@@ -11,7 +11,8 @@ export type AmazonLinkInfo = {
 
 const AMAZON_HOST_RE =
   /(^|\.)amazon\.(co\.jp|com|co\.uk|de|fr|ca|it|es|in|com\.au|com\.br|com\.mx)$/i;
-const SHORT_HOST_RE = /(^|\.)amzn\.(to|asia)$/i;
+// link.amazon はアソシエイトの新しい短縮リンク（amzlinks.in を経由して amazon.co.jp に飛ぶ）
+const SHORT_HOST_RE = /(^|\.)(amzn\.(to|asia)|link\.amazon)$/i;
 const ASIN_RE = /^[A-Z0-9]{10}$/i;
 
 const ASIN_PATH_PATTERNS = [
