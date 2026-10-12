@@ -130,7 +130,25 @@ main {
   }
 
   blockquote {
-    @apply my-4 py-4 px-8 border-l-4 border-l-gray-300 bg-gray-100 dark:border-l-gray-400 dark:bg-gray-700;
+    @apply my-8 py-4 px-6 border-l-4 border-l-gray-300 bg-gray-100 text-gray-700 dark:border-l-gray-500 dark:bg-gray-700 dark:text-gray-200;
+
+    p + p {
+      @apply mt-4;
+    }
+
+    /* 直後に出典が続く場合は、出典と引用をくっつける */
+    &:has(+ p > .em-cite) {
+      @apply mb-0;
+    }
+  }
+
+  /* 出典。microCMSのカスタムclass「em-cite」（span で出力される）で付ける */
+  .em-cite {
+    @apply block mt-2 mb-8 text-right text-sm text-gray-500 dark:text-gray-400;
+
+    &::before {
+      content: '— ';
+    }
   }
 }
 

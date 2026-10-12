@@ -27,6 +27,8 @@ function inline(html: string): string {
     .replace(/<(strong|b)\b[^>]*>([\s\S]*?)<\/\1>/gi, "**$2**")
     .replace(/<(em|i)\b[^>]*>([\s\S]*?)<\/\1>/gi, "*$2*")
     .replace(/<code\b[^>]*>([\s\S]*?)<\/code>/gi, "`$1`")
+    // 出典（カスタムclass em-cite）。CSS が付ける「— 」を Markdown 側でも付けて、ふつうの段落と区別する
+    .replace(/<span\b[^>]*class="[^"]*\bem-cite\b[^"]*"[^>]*>([\s\S]*?)<\/span>/gi, "— $1")
     .replace(/<[^>]+>/g, "");
 
   return decodeEntities(converted)
@@ -221,11 +223,13 @@ export function htmlToMarkdown(html: string): string {
       const decoded = decodeEntities(codeContent);
       blocks.push(`\`\`\`\n${decoded}\n\`\`\``);
     } else if (tagName === "blockquote") {
+      // 旧リッチエディタは <blockquote> 直下に <br> 区切りの文、新リッチエディタは中に <p> が入る
+      const quoted = /<p\b/i.test(body) ? htmlToMarkdown(body) : inline(body);
       blocks.push(
-        inline(body)
+        quoted
           .trim()
           .split("\n")
-          .map((line) => `> ${line}`)
+          .map((line) => (line ? `> ${line}` : ">"))
           .join("\n")
       );
     } else if (tagName === "ul" || tagName === "ol") {

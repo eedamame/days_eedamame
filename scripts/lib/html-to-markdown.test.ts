@@ -21,6 +21,22 @@ test("blockquote は各行に > を付ける", () => {
   );
 });
 
+test("新リッチエディタの blockquote（中が p）は段落ごとに空の > 行で区切る", () => {
+  assert.equal(
+    htmlToMarkdown("<blockquote><p>一段落目。</p><p>二段落目。</p></blockquote>"),
+    "> 一段落目。\n>\n> 二段落目。"
+  );
+});
+
+test("カスタムclass em-cite（出典）は先頭に — を付けた段落にする", () => {
+  assert.equal(
+    htmlToMarkdown(
+      '<blockquote><p>引用文。</p></blockquote><p><span class="em-cite">土門蘭『ほんとうのことを書く練習』p.87</span></p>'
+    ),
+    "> 引用文。\n\n— 土門蘭『ほんとうのことを書く練習』p.87"
+  );
+});
+
 test("img は Markdown 画像記法にする", () => {
   assert.equal(
     htmlToMarkdown('<img src="https://example.com/a.png" alt="">'),

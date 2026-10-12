@@ -45,6 +45,8 @@ Amazonアフィリエイトカード（`scripts/fetch-amazon-products.ts`）用�
 
 記事の型は `Blog`（`id` / `title` / `content`(HTML) / `eyecatch?`）+ microCMS の日付フィールド。
 
+本文は旧リッチエディタ（`content`）から新リッチエディタ（`body`）へ移行中。本文を読むときは直接 `post.content` を触らず、`getPostBody(post)`（`body` 優先、空なら `content`）を使う。全記事の移行が済んだら `content` とこのフォールバックを削除する。
+
 ### ルーティング (`src/app/`)
 
 - `page.tsx` — 1ページ目の記事一覧
