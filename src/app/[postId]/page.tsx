@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
 import parse, { domToReact, Element, type HTMLReactParserOptions } from "html-react-parser";
-import { getDetail, getList, getAllContents } from "../../libs/microcms";
+import { getDetail, getList, getAllContents, getPostBody } from "../../libs/microcms";
 import { analyzeAmazonUrl } from "../../libs/amazonLink";
 import { getCachedProduct } from "../../libs/amazonProductCache";
 import { AmazonProductCard } from "../../components/AmazonProductCard";
@@ -60,7 +60,7 @@ export async function generateMetadata(
 
   // fetch data
   const post = await getDetail(params.postId);
-  const description = getDescription(post.content);
+  const description = getDescription(getPostBody(post));
 
   return {
     title: post.title + " | " + process.env.NEXT_PUBLIC_SITE_TITLE,
@@ -108,7 +108,7 @@ export default async function StaticDetailPage({
    {post.eyecatch && (
     <p className="mb-10"><img src={post.eyecatch.url} alt="" /></p>
    )}
-   <div className="em-layout-post-body">{parse(post.content, parseOptions)}</div>
+   <div className="em-layout-post-body">{parse(getPostBody(post), parseOptions)}</div>
    <p className="mt-10 text-sm text-center">
      <Link href="/" className={`justify-center text-gray-500 flex align-middle dark:text-white`}>
         <svg className="mr-1 stroke-black dark:stroke-white" width="18px" height="18px" stroke-width="1.5" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" color="#000000"><path d="M15 6l-6 6 6 6" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>

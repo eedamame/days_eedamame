@@ -9,9 +9,14 @@ import type {
 export type Blog = {
  id: string;
  title: string;
+ // 旧リッチエディタのフィールド。新リッチエディタ(body)への移行が終わったら削除する
  content: string;
+ body?: string;
  eyecatch?: MicroCMSImage;
 } & MicroCMSDate;
+
+// 本文HTML。新リッチエディタ(body)に入力があればそれを、無ければ旧(content)を使う
+export const getPostBody = (post: Blog): string => post.body || post.content;
 
 if (!process.env.MICROCMS_SERVICE_DOMAIN) {
  throw new Error("MICROCMS_SERVICE_DOMAIN is required");

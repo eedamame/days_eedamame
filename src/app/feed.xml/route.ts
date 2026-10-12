@@ -1,5 +1,5 @@
 import { Feed } from "feed";
-import { Blog, getAllContents } from "../../libs/microcms"
+import { Blog, getAllContents, getPostBody } from "../../libs/microcms"
 
 export async function GET() {
 
@@ -25,7 +25,7 @@ export async function GET() {
       id: post.id,
       link: `https://adnkdn.eedama.me/${post.id}`,
       date: new Date(post.publishedAt || ''),
-      content: post.content,
+      content: getPostBody(post),
     })
   });
 
