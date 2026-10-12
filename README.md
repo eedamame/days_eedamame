@@ -95,7 +95,7 @@ data/
 
 ### スタイル
 
-Tailwind CSS を使用。ただし microCMS 由来の HTML には class を付けられないため、記事本文は `src/app/globals.css` の `.em-layout-post-body` 配下の要素セレクタに `@apply` を当てて整形している。**記事本文の見た目を変える場合は `globals.css` を編集する。**
+Tailwind CSS を使用。ただし microCMS 由来の HTML には class を付けられないため、記事本文は `src/app/globals.css` の `.em-layout-post-body` 配下の要素セレクタに `@apply` を当てて整形している。**記事本文の見た目を変える場合は `globals.css` を編集する。** 例外として、microCMS のカスタムclass（新リッチエディタのみ）で付けた `em-cite`（引用の出典）にはクラスセレクタでスタイルを当てている。
 
 ダークモードは `prefers-color-scheme` + CSS 変数 + Tailwind の `dark:` を併用。コンテンツ幅は `w-contentwidth`（40rem）で統一している。
 

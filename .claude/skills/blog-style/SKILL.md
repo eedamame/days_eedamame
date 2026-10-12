@@ -97,6 +97,8 @@ node -e 'const s=require("fs").readFileSync(0,"utf8");console.log(s.replace(/\s/
 
 「HTMLにして」と言われたときだけ `references/microcms-html.md` を読んで変換する。それ以外では HTML を出さない。Markdown で完成した本文をそのまま変換するだけで、文面はここで直さない。
 
+microCMS のリッチエディタには HTML のソースを貼れない（タグが文字のまま出る）。HTML はチャットに貼って渡さず、`microcms-html.md` の「渡し方」どおりにファイルに書き出して、ブラウザ経由でコピーしてもらう。
+
 ## スタイルガイドの更新
 
 記事が増えたら次を実行してから、`references/` を見直す。
