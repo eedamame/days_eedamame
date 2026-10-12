@@ -69,6 +69,27 @@ function extractHrefs(html: string): string[] {
   return hrefs;
 }
 
+// 短縮リンクのリダイレクトを1段ずつたどり、URLにASINが現れた時点で止める。
+// link.amazon は HEAD に404を返すのでGETで聞く。また最後の商品ページは
+// スクリプトからのアクセスに500を返すことがあるため、そこまでは取りに行かない。
+const MAX_REDIRECTS = 5;
+
+async function resolveShortLinkAsin(href: string): Promise<string | null> {
+  let current = href;
+  for (let i = 0; i < MAX_REDIRECTS; i++) {
+    const response = await fetch(current, { method: 'GET', redirect: 'manual' });
+    await response.body?.cancel();
+    const location = response.headers.get('location');
+    if (!location) return null;
+
+    const next = new URL(location, current);
+    const asin = extractAsinFromUrl(next);
+    if (asin) return asin;
+    current = next.toString();
+  }
+  return null;
+}
+
 async function resolveShortLinks(
   hrefs: string[],
   cache: Cache
@@ -77,14 +98,12 @@ async function resolveShortLinks(
     if (cache.resolvedShortLinks[href]) continue;
 
     try {
-      const response = await fetch(href, { method: 'HEAD', redirect: 'follow' });
-      const finalUrl = new URL(response.url);
-      const asin = extractAsinFromUrl(finalUrl);
+      const asin = await resolveShortLinkAsin(href);
       if (asin) {
         cache.resolvedShortLinks[href] = asin;
         console.log(`  ✓ resolved short link ${href} -> ${asin}`);
       } else {
-        console.warn(`  ! could not extract ASIN from resolved short link: ${href} -> ${response.url}`);
+        console.warn(`  ! could not extract ASIN from resolved short link: ${href}`);
       }
     } catch (err) {
       console.warn(`  ! failed to resolve short link ${href}:`, err);
