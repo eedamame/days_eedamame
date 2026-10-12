@@ -12,9 +12,26 @@ type Props = {
   params: { postId: string }
 }
 
+function hasIframe(node: Element): boolean {
+  return node.children.some(
+    (child) => child instanceof Element && (child.name === "iframe" || hasIframe(child))
+  );
+}
+
+// 埋め込み(YouTube等)はmicroCMSが <div style="padding-bottom: 56.25%"> で包んでくる。
+// パーセントのpaddingは親の幅が基準なので、幅を絞っても縦横比が保たれるよう外側にもう一枚divを挟む
+const wrappedEmbeds = new WeakSet<Element>();
+
 const parseOptions: HTMLReactParserOptions = {
   replace: (domNode) => {
-    if (!(domNode instanceof Element) || domNode.name !== "a") return;
+    if (!(domNode instanceof Element)) return;
+
+    if (domNode.name === "div" && !domNode.parent && hasIframe(domNode) && !wrappedEmbeds.has(domNode)) {
+      wrappedEmbeds.add(domNode);
+      return <div className="em-embed">{domToReact([domNode], parseOptions)}</div>;
+    }
+
+    if (domNode.name !== "a") return;
 
     const href = domNode.attribs?.href;
     if (!href) return;

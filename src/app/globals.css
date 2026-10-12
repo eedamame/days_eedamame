@@ -47,6 +47,18 @@ main {
     max-width: calc(100vw - 40px)
   }
 
+  /* 埋め込み（YouTube等）。[postId]/page.tsx で外側に挟んでいるdiv */
+  > .em-embed {
+    @apply my-8;
+    width: 800px;
+    max-width: calc(100vw - 40px);
+
+    /* Bandcamp等、中で max-width が指定されていて800pxに満たないものは中央に寄せる */
+    > * {
+      @apply mx-auto;
+    }
+  }
+
   a {
     color: var(--default-link-color);
     text-decoration: underline;
