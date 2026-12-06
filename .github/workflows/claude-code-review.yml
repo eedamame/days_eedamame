@@ -12,6 +12,8 @@ on:
 
 jobs:
   claude-review:
+    # Dependabot などボットが作ったPRではレビューしない（ボットは許可しないと実行に失敗するため）
+    if: github.event.pull_request.user.type != 'Bot'
     # Optional: Filter by PR author
     # if: |
     #   github.event.pull_request.user.login == 'external-contributor' ||
