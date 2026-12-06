@@ -14,7 +14,7 @@ Next.js App Router + `output: 'export'` による**完全な静的サイト生�
 ```bash
 pnpm dev            # 開発サーバー (http://localhost:3000)
 pnpm build          # generate-ogp → next build（out/ に静的出力）
-pnpm lint           # next lint
+pnpm lint           # ESLint（eslint.config.mjs）
 pnpm generate-ogp   # OGP画像生成（未生成分のみ）。--force で全再生成、--title "..." でプレビュー1枚
 pnpm test           # Playwright を実行しスクリーンショットを撮る（VRT用の画像生成）
 pnpm vrt            # reg-suit run（S3上の期待画像と比較）

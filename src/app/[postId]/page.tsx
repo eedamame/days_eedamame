@@ -1,5 +1,5 @@
 import { notFound } from "next/navigation";
-import parse, { domToReact, Element, type HTMLReactParserOptions } from "html-react-parser";
+import parse, { domToReact, Element, type DOMNode, type HTMLReactParserOptions } from "html-react-parser";
 import { getDetail, getList, getAllContents } from "../../libs/microcms";
 import { analyzeAmazonUrl } from "../../libs/amazonLink";
 import { getCachedProduct } from "../../libs/amazonProductCache";
@@ -40,7 +40,7 @@ const parseOptions: HTMLReactParserOptions = {
     if (!info.isAmazon) return;
 
     const product = getCachedProduct(href, info.asin);
-    const anchorText = domToReact(domNode.children, parseOptions);
+    const anchorText = domToReact(domNode.children as DOMNode[], parseOptions);
 
     return <AmazonProductCard href={href} anchorText={anchorText} product={product} />;
   },
