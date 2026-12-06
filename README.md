@@ -55,7 +55,7 @@ OGP 画像の生成に以下のファイルが必要。
 ```bash
 pnpm dev            # 開発サーバー（http://localhost:3000）
 pnpm build          # generate-ogp → fetch-amazon-products → next build（out/ に静的出力）
-pnpm lint           # next lint
+pnpm lint           # ESLint（eslint.config.mjs）
 pnpm generate-ogp   # OGP画像の生成
 pnpm fetch-amazon-products  # Amazonアフィリエイトカードの商品データ取得
 pnpm test           # Playwright でスクリーンショットを撮影（VRT用）
