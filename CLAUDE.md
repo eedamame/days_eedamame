@@ -83,5 +83,5 @@ Tailwind + `src/app/globals.css`。CMS 由来の HTML には Tailwind のクラ�
 
 ## 注意点
 
-- Node のバージョン指定が 2 箇所でずれている: `.node-version` = 24.16.0、`mise.toml` = v26。
+- Node のバージョンは `.node-version` と `mise.toml` の両方で 26.14.0 に指定している。変えるときは両方そろえること（Cloudflare のビルドは `.node-version` を読む）。
 - 記事コンテンツは microCMS 側にあるため、記事の追加・修正はこのリポジトリでは行えない。

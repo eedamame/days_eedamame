@@ -180,4 +180,4 @@ Cloudflare 側でビルド・配信している。以前は GitHub Actions か�
 
 ## Node.js のバージョン
 
-`.node-version` に 24.16.0 を指定している（`mise.toml` の記述はずれているため、実際の開発では `.node-version` に従う）。
+`.node-version` と `mise.toml` の両方で 26.14.0 を指定している。Cloudflare のビルドは `.node-version` を読むため、本番と手元のバージョンがそろう。
