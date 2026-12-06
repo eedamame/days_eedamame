@@ -45,7 +45,7 @@
     "reg-notify-github-plugin": "^0.12.2",
     "reg-publish-s3-plugin": "^0.12.2",
     "reg-suit": "^0.12.2",
-    "satori": "^0.26.0",
+    "satori": "^0.33.5",
     "tsx": "^4.22.4"
   },
   "overrides": {
