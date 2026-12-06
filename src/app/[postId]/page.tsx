@@ -9,7 +9,7 @@ import dayjs from "dayjs";
 import { Metadata } from "next";
 
 type Props = {
-  params: { postId: string }
+  params: Promise<{ postId: string }>
 }
 
 function hasIframe(node: Element): boolean {
@@ -73,10 +73,10 @@ export async function generateMetadata(
   { params }: Props,
 ): Promise<Metadata> {
   // read route params
-  const id = params.postId
+  const { postId: id } = await params
 
   // fetch data
-  const post = await getDetail(params.postId);
+  const post = await getDetail(id);
   const description = getDescription(post.body);
 
   return {
@@ -107,11 +107,8 @@ export async function generateMetadata(
   }
 }
 
-export default async function StaticDetailPage({
- params: { postId },
-}: {
- params: { postId: string };
-}) {
+export default async function StaticDetailPage({ params }: Props) {
+ const { postId } = await params;
  const post = await getDetail(postId);
 
  if (!post) {

@@ -6,9 +6,9 @@ import { Pagination } from "../../../components/pagination";
 import dayjs from "dayjs";
 
 type Props = {
-    params: {
+    params: Promise<{
         pageNum: string
-    }
+    }>
 }
 
 export async function generateStaticParams() {
@@ -25,7 +25,8 @@ export async function generateStaticParams() {
 
 export default async function StaticPage( { params }: Props) {
   const PER_PAGE = 10
-  const pageNum = Number(params.pageNum)
+  const { pageNum: pageNumParam } = await params
+  const pageNum = Number(pageNumParam)
   const offset = pageNum > 1 ?  (pageNum - 1) * PER_PAGE : 0;
 
  const { contents, totalCount } = await getList({ offset });
