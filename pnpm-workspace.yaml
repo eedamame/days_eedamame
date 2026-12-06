@@ -3,3 +3,14 @@ allowBuilds:
   esbuild: true
   unrs-resolver: false
   "@resvg/resvg-js": true
+# 脆弱性のある間接依存を修正済みのバージョンに上げる。
+# 親パッケージ（reg-suit、eslint など）の指定が古く、Dependabot では更新できないもの。
+overrides:
+  cross-spawn@<7.1.1: ^7.1.1
+  tmp@<0.2.6: ^0.2.6
+  uuid@<11.1.1: ^11.1.1
+# 上の修正済みバージョンは公開から日が浅いため、minimumReleaseAge の対象から外す
+minimumReleaseAgeExclude:
+  - cross-spawn@7.1.1
+  - tmp@0.2.6
+  - uuid@11.1.1
