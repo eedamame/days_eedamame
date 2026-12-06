@@ -6,6 +6,15 @@
 - [Next.js](https://nextjs.org/)（App Router）+ `output: 'export'` による完全な静的サイト生成
 - ビルド成果物は `out/` に出力される
 
+## このリポジトリで工夫していること
+
+- microCMS の記事を limit / offset で再帰的に全件取得し、静的サイトとして書き出している（`src/libs/microcms.ts`）
+- CMS から届く HTML にはクラスを付けられないため、記事本文の見た目は `globals.css` の要素セレクタで整えている
+- 記事ごとの OGP 画像を、ビルド前に satori と resvg で自動生成している
+- 記事中の Amazon リンクを自動でカード表示にしている。商品データの取得に失敗してもビルドは止めず、PR 表記は必ず残す
+- Playwright と reg-suit で、見た目の変化を画像の差分で確認している
+- 既存の記事から文体を抽出し、記事づくりを手伝う Claude Code スキルを用意している
+
 ## セットアップ
 
 パッケージマネージャは **pnpm**（`packageManager: pnpm@11.1.3`）。
@@ -167,10 +176,8 @@ pnpm vrt            # 期待画像と比較
 
 ## デプロイ
 
-現在は Cloudflare 側でビルド・配信している。`.github/workflows/deploy.yml` は SSH / rsync でデプロイしていた頃の名残で、処理の大半がコメントアウトされている。
-
-記事を公開・更新すると microCMS の webhook から `repository_dispatch`（`update_post`）が送られる想定。記事の追加・修正は microCMS 側で行うため、このリポジトリでは扱わない。
+Cloudflare 側でビルド・配信している。以前は GitHub Actions から SSH / rsync でデプロイしていたが、現在は使っていないためワークフローは削除した。記事の追加・修正は microCMS 側で行うため、このリポジトリでは扱わない。
 
 ## Node.js のバージョン
 
-`.node-version` に 24.16.0 を指定している（`mise.toml` と `.github/workflows/deploy.yml` の記述はずれているため、実際の開発では `.node-version` に従う）。
+`.node-version` に 24.16.0 を指定している（`mise.toml` の記述はずれているため、実際の開発では `.node-version` に従う）。

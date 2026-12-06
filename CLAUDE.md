@@ -79,9 +79,9 @@ Tailwind + `src/app/globals.css`。CMS 由来の HTML には Tailwind のクラ�
 
 ## デプロイ
 
-現在は Cloudflare 側でビルド・配信している。`.github/workflows/deploy.yml` は SSH/rsync 時代の名残でほぼ全てコメントアウトされており、**実質デプロイを行っていない**（有効なのは push / `repository_dispatch: update_post` トリガと ssh 接続確認のみ）。デプロイ周りを触る前に現状の配信元を確認すること。
+現在は Cloudflare 側でビルド・配信している。SSH/rsync 時代の `.github/workflows/deploy.yml` は使われていなかったため削除した。デプロイ周りを触る前に現状の配信元を確認すること。
 
 ## 注意点
 
-- Node のバージョン指定が 3 箇所でずれている: `.node-version` = 24.16.0、`mise.toml` = v26、`deploy.yml` = 18.16。
-- 記事コンテンツは microCMS 側にあるため、記事の追加・修正はこのリポジトリでは行えない。microCMS の webhook が `update_post` の `repository_dispatch` を投げる想定。
+- Node のバージョン指定が 2 箇所でずれている: `.node-version` = 24.16.0、`mise.toml` = v26。
+- 記事コンテンツは microCMS 側にあるため、記事の追加・修正はこのリポジトリでは行えない。
