@@ -12,7 +12,7 @@
 - CMS から届く HTML にはクラスを付けられないため、記事本文の見た目は `globals.css` の要素セレクタで整えている
 - 記事ごとの OGP 画像を、ビルド前に satori と resvg で自動生成している
 - 記事中の Amazon リンクを自動でカード表示にしている。商品データの取得に失敗してもビルドは止めず、PR 表記は必ず残す
-- Playwright と reg-suit で、見た目の変化を画像の差分で確認している
+- Playwright と reg-suit で、見た目の変化を画像の差分で確認している（手元で実行）
 - 既存の記事から文体を抽出し、記事づくりを手伝う Claude Code スキルを用意している
 
 ## セットアップ
@@ -39,7 +39,7 @@ pnpm install
 
 `AMAZON_CREATORS_API_*` は未設定でもビルドは通り、記事中のAmazonリンクはPRバッジのみの簡易カードで表示される（詳細は「Amazonアフィリエイトカード」節）。旧Product Advertising API (PA-API) は廃止済みのため使用していない。
 
-VRT の結果を S3 に publish する際は、`.envrc` の AWS 認証情報（`AWS_ACCESS_KEY_ID` / `AWS_SECRET_ACCESS_KEY`）も必要。
+VRT の結果を S3 に publish する際は、`.envrc` の AWS 認証情報（`AWS_ACCESS_KEY_ID` / `AWS_SECRET_ACCESS_KEY`）とリージョン（`AWS_REGION=ap-northeast-1`）も必要。
 
 ### 画像・フォント
 
@@ -164,7 +164,9 @@ pnpm test:unit
 記事が増えたら `pnpm fetch-corpus && pnpm analyze-style` を実行し、出力を見ながら `references/` を見直します。
 ## Visual Regression Test
 
-Playwright でスクリーンショットを撮り、[reg-suit](https://github.com/reg-viz/reg-suit) で差分を検出する。期待画像は S3（`eedamame-reg-suit`）に保存され、PR にコメントが投稿される。
+Playwright でスクリーンショットを撮り、[reg-suit](https://github.com/reg-viz/reg-suit) で差分を検出する。期待画像は S3（`eedamame-reg-suit`）に保存される。
+
+**GitHub Actions には組み込んでおらず、手元で実行する。** PR のブランチで実行すると、その PR に結果がコメントされる（main で実行した場合、コメント先の PR はない）。
 
 **開発サーバーを起動した状態**で実行する（`src/app/toppage.spec.ts` が `http://localhost:3000/` に直接アクセスするため）。
 

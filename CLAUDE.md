@@ -20,7 +20,7 @@ pnpm test           # Playwright を実行しスクリーンショットを撮�
 pnpm vrt            # reg-suit run（S3上の期待画像と比較）
 ```
 
-VRT（`pnpm test` → `pnpm vrt`）は **開発サーバーが起動している状態**で実行する必要がある。`src/app/toppage.spec.ts` が `http://localhost:3000/` を直接叩き、`__screenshots__/` に保存 → reg-suit が `.reg/` で差分を取り S3 (`eedamame-reg-suit`) に publish する。単体のテストを走らせる場合は `npx playwright test src/app/toppage.spec.ts`。
+VRT（`pnpm test` → `pnpm vrt`）は **GitHub Actions には組み込んでおらず、手元で実行する**。また **開発サーバーが起動している状態**で実行する必要がある。`src/app/toppage.spec.ts` が `http://localhost:3000/` を直接叩き、`__screenshots__/` に保存 → reg-suit が `.reg/` で差分を取り S3 (`eedamame-reg-suit`) に publish する。単体のテストを走らせる場合は `npx playwright test src/app/toppage.spec.ts`。
 
 ## 必要な環境変数・アセット
 
@@ -29,7 +29,7 @@ VRT（`pnpm test` → `pnpm vrt`）は **開発サーバーが起動している
 - `MICROCMS_SERVICE_DOMAIN`, `MICROCMS_API_KEY`
 - `NEXT_PUBLIC_SITE_TITLE`, `NEXT_PUBLIC_GTM_ID`
 
-OGP 生成には `public/logo.png` と `public/fonts/NotoSansJP-Bold.ttf` が必要（どちらも無ければスクリプトが明示的にエラーを出す）。reg-suit の S3 publish には `.envrc` の AWS 認証情報を使う。
+OGP 生成には `public/logo.png` と `public/fonts/NotoSansJP-Bold.ttf` が必要（どちらも無ければスクリプトが明示的にエラーを出す）。reg-suit の S3 publish には `.envrc` の AWS 認証情報と `AWS_REGION`（バケットは `ap-northeast-1`）を使う。reg-suit 0.14 以降は AWS SDK v3 のため、リージョンが無いと `Region is missing` で失敗する。
 
 Amazonアフィリエイトカード（`scripts/fetch-amazon-products.ts`）用に `AMAZON_CREATORS_API_CLIENT_ID` / `AMAZON_CREATORS_API_CLIENT_SECRET` / `AMAZON_CREATORS_API_PARTNER_TAG` は**任意**。未設定でもビルドは失敗せず、記事中のAmazonリンクはPRバッジ付きの簡易カードにフォールバックする（詳細は「Amazonアフィリエイトカード」節）。本番ビルドはCloudflare Pages側で行われる（デプロイ節参照）ため、これらの変数もそちらのプロジェクト設定に登録する必要がある（このリポジトリ内に設定箇所はない）。
 
